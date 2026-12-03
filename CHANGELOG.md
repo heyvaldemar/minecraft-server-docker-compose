@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+_(no unreleased changes yet)_
+
+## [1.9.4] - 2026-12-03
+
 ### Changed
 
 - **`itzg/mc-backup:2026.11.2` moved to `itzg/mc-backup:2026.12.0`.** The freshness check reported the lag; the deploy job booted the stack on the new image before this landed.
@@ -336,7 +340,8 @@ v1.2.0.
   ephemeral credentials, waits for the built-in healthcheck, proves RCON
   answers `list`, and requires a backup archive to appear.
 
-[Unreleased]: https://github.com/heyvaldemar/minecraft-server-docker-compose/compare/v1.9.3...HEAD
+[Unreleased]: https://github.com/heyvaldemar/minecraft-server-docker-compose/compare/v1.9.4...HEAD
+[1.9.4]: https://github.com/heyvaldemar/minecraft-server-docker-compose/compare/v1.9.3...v1.9.4
 [1.9.3]: https://github.com/heyvaldemar/minecraft-server-docker-compose/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/heyvaldemar/minecraft-server-docker-compose/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/heyvaldemar/minecraft-server-docker-compose/compare/v1.9.0...v1.9.1
