@@ -7,7 +7,7 @@
 # the pins from these lines — this block is the single source of truth.
 x-images:
   minecraft: &minecraft-image ${MINECRAFT_SERVER_IMAGE_TAG:-itzg/minecraft-server:${MINECRAFT_SERVER_IMAGE_VERSION:-2026.12.1@sha256:d71916ce6996a920963e385a9b48fb1888a96ca1c430e9a2290404f094d234c1}}
-  mc-backup: &mc-backup-image ${MINECRAFT_SERVER_BACKUP_IMAGE_TAG:-itzg/mc-backup:${MINECRAFT_SERVER_BACKUP_IMAGE_VERSION:-2026.12.4@sha256:afd3af84dc7a9b7095687d2403898837088601f737323bbf10e0864ea3aa12b3}}
+  mc-backup: &mc-backup-image ${MINECRAFT_SERVER_BACKUP_IMAGE_TAG:-itzg/mc-backup:${MINECRAFT_SERVER_BACKUP_IMAGE_VERSION:-2026.12.3@sha256:2ab7e6fc9565ad99df4ab6fac512211188ac055c3d136c781ed30567b1e41ae6}}
 
 networks:
   minecraft-server-network:
