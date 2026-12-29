@@ -4,6 +4,10 @@
 #
 #   tools/plugins-for-version.sh [version]     (default: what LATEST resolves to)
 #
+# LATEST on Paper is the newest version Paper has a STABLE build for, which is
+# what the image installs. It can sit behind Mojang's newest release for weeks.
+# Other server types ask Mojang.
+#
 #   exit 0  every project has a build for that version
 #   exit 1  at least one does not, and it is named
 #   exit 2  the question could not be asked, which is not an answer
@@ -21,6 +25,9 @@ set -uo pipefail
 
 API="https://api.modrinth.com/v2"
 MANIFEST="https://launchermeta.mojang.com/mc/game/version_manifest_v2.json"
+PAPER="https://fill.papermc.io/v3/projects/paper"
+# PaperMC asks API clients to say what they are.
+UA="plugins-for-version/1.0"
 COMPOSE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/minecraft-server-docker-compose.yml"
 
 # The projects and the loader come from the compose file's own defaults, so
@@ -33,11 +40,35 @@ PROJECTS="${MINECRAFT_SERVER_MODRINTH_PROJECTS:-$(default_of MINECRAFT_SERVER_MO
 LOADER="$(default_of MINECRAFT_SERVER_TYPE)"
 LOADER="$(printf '%s' "${LOADER:-PAPER}" | tr '[:upper:]' '[:lower:]')"
 
+# The newest version with a STABLE Paper build. Paper lists its versions newest
+# first, and a new one carries only ALPHA and BETA builds for a while.
+paper_latest() {
+  local list versions v builds n
+  list="$(curl -fsS --retry 3 -A "$UA" "$PAPER" 2>/dev/null)" || return 1
+  versions="$(printf '%s' "$list" | python3 -c 'import json,sys
+for group in json.load(sys.stdin)["versions"].values():
+    print(*group, sep="\n")' 2>/dev/null)" || return 1
+  for v in $versions; do
+    # An unanswered version is not skipped: that would pick an older one.
+    builds="$(curl -fsS --retry 3 -A "$UA" "$PAPER/versions/$v/builds?channel=STABLE" 2>/dev/null)" || return 1
+    n="$(printf '%s' "$builds" | python3 -c 'import json,sys
+d=json.load(sys.stdin)
+assert isinstance(d,list)
+print(len(d))' 2>/dev/null)" || return 1
+    if [ "$n" -gt 0 ]; then printf '%s\n' "$v"; return 0; fi
+  done
+  return 1
+}
+
 VERSION="${1:-}"
 if [ -z "$VERSION" ] || [ "$VERSION" = LATEST ]; then
-  VERSION="$(curl -fsS --retry 3 "$MANIFEST" 2>/dev/null \
-    | python3 -c 'import json,sys;print(json.load(sys.stdin)["latest"]["release"])' 2>/dev/null)"
-  [ -n "$VERSION" ] || { echo "could not ask Mojang which release is latest; nothing was judged" >&2; exit 2; }
+  if [ "$LOADER" = paper ]; then
+    VERSION="$(paper_latest)" || { echo "could not ask Paper which version has a stable build; nothing was judged" >&2; exit 2; }
+  else
+    VERSION="$(curl -fsS --retry 3 "$MANIFEST" 2>/dev/null \
+      | python3 -c 'import json,sys;print(json.load(sys.stdin)["latest"]["release"])' 2>/dev/null)"
+    [ -n "$VERSION" ] || { echo "could not ask Mojang which release is latest; nothing was judged" >&2; exit 2; }
+  fi
 fi
 
 [ -n "$PROJECTS" ] || { echo "no MODRINTH_PROJECTS default found in $COMPOSE — this check is reading a pin that does not exist" >&2; exit 2; }

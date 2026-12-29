@@ -127,7 +127,7 @@ Floodgate comes from `download.geysermc.org` through `MINECRAFT_SERVER_PLUGINS`,
 A Minecraft release always outpaces its plugin ecosystem. `VERSION` defaults to `LATEST`, so the server takes the new one the moment it appears — and if the plugins pinned in `MODRINTH_PROJECTS` have no build for it yet, it exits during plugin resolution, in a loop, with its version already bumped and its backup already taken. A world converted to a version its plugins cannot load is converted either way.
 
 ```bash
-tools/plugins-for-version.sh            # what LATEST resolves to today
+tools/plugins-for-version.sh            # LATEST today: on Paper, its newest stable version
 tools/plugins-for-version.sh 1.21.4     # or a version you are considering
 ```
 

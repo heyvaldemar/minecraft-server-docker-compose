@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_(no unreleased changes yet)_
+### Fixed
+
+- **`tools/plugins-for-version.sh` asked about a version the server would not run.** With no argument it took Mojang's newest release, while the image installs the newest version Paper has a stable build for. The scheduled check went red for 26.4.1. `LATEST` is now resolved from Paper's stable builds; an explicit version and other server types behave as before, and an unanswered Paper API is exit `2`.
 
 ## [1.9.10] - 2026-12-26
 
