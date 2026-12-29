@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`itzg/minecraft-server:2026.12.1` moved to `itzg/minecraft-server:2026.12.2`.** The freshness check reported the lag; the deploy job booted the stack on the new image before this landed.
+
 ### Fixed
 
 - **`tools/plugins-for-version.sh` asked about a version the server would not run.** With no argument it took Mojang's newest release, while the image installs the newest version Paper has a stable build for. The scheduled check went red for 26.4.1. `LATEST` is now resolved from Paper's stable builds; an explicit version and other server types behave as before, and an unanswered Paper API is exit `2`.
