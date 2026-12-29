@@ -377,7 +377,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Scheduled and manual only. VERSION defaults to LATEST, so the answer
-    # changes when Mojang publishes rather than when anybody commits here —
+    # changes when Paper publishes rather than when anybody commits here —
     # which is exactly why a pull request is the wrong place to ask it.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
@@ -385,6 +385,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The check itself, with a planted Mojang that is ahead of Paper
+        run: tests/plugins-for-version.sh
 
       - name: Ask Modrinth before a world is converted, not after
         # A Minecraft release always outpaces its plugin ecosystem. The server
